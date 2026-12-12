@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Resume — 界面设计</title>
+<style>
+  :root{
+    --canvas:#08080B; --surface:#121218; --surface-high:#1B1B24; --surface-highest:#25252F;
+    --acid:#C8FF3D; --acid-dim:#9BD400;
+    --violet:#9B5CFF; --violet-dim:#6E2FE0;
+    --cyan:#3DE0FF;
+    --t1:#F5F5F7; --t2:rgba(245,245,247,.60); --t3:rgba(245,245,247,.36);
+    --hair:rgba(245,245,247,.10); --hair-soft:rgba(245,245,247,.06);
+    --success:#3DFE9E; --warning:#FFC53D; --danger:#FF4D6D;
+    --sans:"Inter","SF Pro Display",-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;
+    --serif:Georgia,"Songti SC","SimSun","Noto Serif SC",serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--canvas);}
+  body{
+    font-family:var(--sans);color:var(--t1);
+    -webkit-font-smoothing:antialiased;
+    padding:36px 40px 44px;
+  }
+  .page{width:1082px;margin:0 auto;}
+
+  /* ---------- page header ---------- */
+  .top{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid var(--hair);}
+  .top-left{display:flex;align-items:baseline;gap:18px;}
+  .badge{
+    font:600 10px/1 var(--mono);letter-spacing:.22em;color:var(--canvas);
+    background:var(--acid);padding:6px 9px;border-radius:2px;
+  }
+  .scheme-name{font-size:36px;font-weight:700;letter-spacing:-.045em;line-height:1;}
+  .scheme-cn{font-size:13px;font-weight:500;color:var(--t2);letter-spacing:.16em;margin-left:2px;}
+  .tagline{font-size:12.5px;color:var(--t2);line-height:1.6;max-width:430px;text-align:right;letter-spacing:.01em;}
+  .tagline b{color:var(--acid);font-weight:600;}
+  .swatches{display:flex;gap:8px;margin-top:14px;align-items:center;}
+  .sw{display:flex;align-items:center;gap:7px;padding:5px 9px 5px 5px;border:1px solid var(--hair-soft);border-radius:3px;}
+  .sw i{width:16px;height:16px;border-radius:2px;display:block;border:1px solid rgba(0,0,0,.5);}
+  .sw span{font:500 8.5px/1 var(--mono);letter-spacing:.1em;color:var(--t3);}
+  .sw-note{margin-left:auto;font:500 8.5px/1 var(--mono);letter-spacing:.18em;color:var(--t3);}
+
+  /* ---------- stage ---------- */
+  .stage{display:grid;grid-template-columns:repeat(3,330px);gap:46px;justify-content:center;margin-top:32px;}
+  .cell{display:flex;flex-direction:column;gap:12px;}
+  .cell-label{display:flex;align-items:baseline;justify-content:space-between;padding:0 2px;}
+  .cell-label b{font:600 10px/1 var(--mono);letter-spacing:.2em;color:var(--acid);}
+  .cell-label span{font-size:9.5px;color:var(--t3);letter-spacing:.06em;}
+
+  .phone{
+    width:330px;height:733px;background:var(--canvas);border-radius:40px;
+    border:1px solid rgba(245,245,247,.13);overflow:hidden;position:relative;
+    display:flex;flex-direction:column;
+    box-shadow:0 22px 50px -18px rgba(0,0,0,.9);
+  }
+
+  /* ---------- shared phone chrome ---------- */
+  .status{height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;padding-top:8px;}
+  .status .t{font:600 9.5px/1 var(--mono);letter-spacing:.1em;color:var(--t1);}
+  .status .ic{display:flex;align-items:center;gap:4px;opacity:.72;}
+
+  .pbar{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;}
+  .pbar .mid{font:600 8.5px/1 var(--mono);letter-spacing:.28em;color:var(--t3);}
+  .pbar .f{flex:1;text-align:center;font:500 7.5px/1 var(--mono);letter-spacing:.1em;color:var(--t3);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 10px;}
+  .ibtn{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--surface);}
+
+  /* ============================================================
+     HOME
+     ============================================================ */
+  .a-head{padding:6px 22px 0;flex:0 0 auto;}
+  .a-eyebrow{display:flex;align-items:center;justify-content:space-between;}
+  .a-eyebrow .l{font:600 8.5px/1 var(--mono);letter-spacing:.22em;color:var(--t3);}
+  .a-mast{font-size:23px;font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:16px;}
+  .a-mast i{font-style:normal;color:var(--acid);}
+  .a-sum{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--t3);margin-top:9px;}
+
+  /* continue card — surface + hairline acid edge + glow */
+  .resume{
+    margin:16px 22px 0;border-radius:26px;padding:14px;flex:0 0 auto;position:relative;overflow:hidden;
+    background:var(--surface);border:1px solid rgba(200,255,61,.20);
+    box-shadow:0 16px 40px -22px rgba(200,255,61,.34);
+    display:flex;align-items:center;gap:12px;
+  }
+  .resume .cov{width:44px;height:44px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;
+    background:radial-gradient(circle at 70% 24%,rgba(200,255,61,.95) 0 26%,rgba(200,255,61,0) 58%),linear-gradient(158deg,#25252F,#121218);}
+  .resume .body{min-width:0;flex:1;}
+  .resume .rt{display:flex;align-items:center;gap:6px;}
+  .resume .rt b{font:700 8px/1 var(--mono);letter-spacing:.2em;color:var(--acid);}
+  .resume .rt em{font-style:normal;font:500 8px/1 var(--mono);letter-spacing:.14em;color:var(--t3);}
+  .resume h3{font-size:14px;font-weight:700;letter-spacing:-.012em;margin-top:8px;line-height:1.2;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .resume .bar{height:3px;background:rgba(245,245,247,.12);margin-top:10px;border-radius:2px;overflow:hidden;}
+  .resume .bar i{display:block;height:100%;width:46%;background:var(--acid);border-radius:2px;}
+  .resume .ft{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+  .resume .tm{font:500 9px/1 var(--mono);letter-spacing:.06em;color:var(--t3);}
+  .resume .pb{width:30px;height:30px;border-radius:50%;background:var(--acid);display:grid;place-items:center;flex:0 0 auto;}
+
+  /* section */
+  .a-sect{display:flex;align-items:baseline;justify-content:space-between;padding:18px 22px 8px;flex:0 0 auto;}
+  .a-sect b{font-size:15px;font-weight:700;letter-spacing:-.02em;}
+  .a-sect span{font:500 8.5px/1 var(--mono);letter-spacing:.12em;color:var(--t3);}
+
+  /* card list */
+  .a-list{flex:1 1 auto;overflow:hidden;padding:0 22px;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 92%,rgba(0,0,0,0) 100%);
+    mask-image:linear-gradient(to bottom,#000 0,#000 92%,rgba(0,0,0,0) 100%);}
+  .a-row{
+    border-radius:22px;background:var(--surface);border:1px solid rgba(245,245,247,.055);
+    padding:12px;margin-bottom:9px;display:flex;align-items:center;gap:11px;
+  }
+  .a-row .th{width:44px;height:44px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;}
+  .a-row .bd{min-width:0;flex:1;}
+  .a-row .nm{font-size:14px;font-weight:600;letter-spacing:-.005em;color:var(--t1);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .a-row .mt{display:flex;align-items:center;gap:7px;margin-top:6px;}
+  .a-row .ty{font:600 8px/1 var(--mono);letter-spacing:.14em;padding:4px 6px;border-radius:3px;}
+  .a-row .st{font:500 9px/1 var(--mono);letter-spacing:.04em;color:var(--t3);}
+  .a-row .ring{width:26px;height:26px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;position:relative;}
+  .a-row .ring u{text-decoration:none;font:600 8px/1 var(--mono);color:var(--acid-dim);}
+
+  /* mini player */
+  .a-mini{flex:0 0 64px;border-top:1px solid var(--hair);background:rgba(18,18,24,.92);position:relative;}
+  .a-mini .prog{position:absolute;top:-1px;left:0;height:2px;width:46%;background:var(--acid);}
+  .a-mini .in{height:100%;display:flex;align-items:center;gap:11px;padding:0 18px 0 22px;}
+  .a-mini .cov{width:34px;height:34px;border-radius:11px;flex:0 0 auto;
+    background:radial-gradient(circle at 72% 26%,rgba(200,255,61,.9) 0 24%,rgba(200,255,61,0) 54%),linear-gradient(158deg,#25252F,#121218);}
+  .a-mini .tx{min-width:0;flex:1;}
+  .a-mini .tx b{display:block;font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .a-mini .tx span{display:block;font:500 8px/1 var(--mono);letter-spacing:.1em;color:var(--t3);margin-top:5px;}
+
+  /* ============================================================
+     PLAYER
+     ============================================================ */
+  .a-cover{
+    margin:6px 22px 0;height:266px;flex:0 0 266px;border-radius:22px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 74% 24%,rgba(200,255,61,.96) 0 22%,rgba(200,255,61,0) 46%),
+      radial-gradient(circle at 22% 78%,rgba(155,92,255,.55) 0 30%,rgba(155,92,255,0) 62%),
+      repeating-linear-gradient(90deg,rgba(245,245,247,.05) 0 1px,transparent 1px 15px),
+      linear-gradient(163deg,#25252F 0%,#16161D 58%,#0B0B10 100%);
+    box-shadow:0 18px 46px -20px rgba(200,255,61,.26);
+  }
+  .a-cover .vt{position:absolute;left:18px;top:16px;font:600 8px/1 var(--mono);letter-spacing:.26em;color:rgba(245,245,247,.42);}
+  .a-cover .num{position:absolute;left:50%;top:50%;transform:translate(-50%,-48%);
+    font-size:78px;font-weight:700;letter-spacing:-.05em;line-height:1;color:rgba(245,245,247,.94);}
+  .a-cover .vb{position:absolute;left:18px;bottom:16px;right:18px;display:flex;align-items:baseline;gap:9px;}
+  .a-cover .vb b{font-size:9px;font-weight:600;letter-spacing:.2em;color:rgba(245,245,247,.5);}
+
+  .a-title{padding:20px 22px 0;flex:0 0 auto;text-align:center;}
+  .a-title h2{font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.2;overflow:hidden;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+  .a-title p{font:500 9px/1 var(--mono);letter-spacing:.14em;color:var(--t3);margin-top:10px;}
+
+  .a-prog{flex:0 0 auto;margin-top:24px;padding:0 22px;}
+  .a-prog .tr{height:3px;background:rgba(245,245,247,.12);position:relative;border-radius:2px;}
+  .a-prog .tr i{display:block;height:100%;width:22%;background:var(--acid);border-radius:2px;position:relative;}
+  .a-prog .tr i:after{content:"";position:absolute;right:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--acid);}
+  .a-prog .tm{display:flex;justify-content:space-between;padding-top:10px;font:500 9px/1 var(--mono);letter-spacing:.1em;color:var(--t3);}
+  .a-prog .tm b{color:var(--acid);font-weight:600;}
+
+  .a-ctl{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:34px;margin-top:26px;}
+  .a-ctl .sm{width:36px;height:36px;border-radius:50%;background:var(--surface);display:grid;place-items:center;}
+  .a-ctl .play{width:62px;height:62px;border-radius:50%;background:var(--acid);display:grid;place-items:center;
+    box-shadow:0 14px 34px -12px rgba(200,255,61,.55);}
+
+  .a-gest{flex:0 0 auto;margin-top:auto;padding:0 22px 20px;}
+  .a-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;justify-content:center;}
+  .a-chip{font:500 8.5px/1 var(--mono);letter-spacing:.1em;color:var(--t2);border:1px solid var(--hair);padding:5px 8px;border-radius:3px;}
+  .a-chip.hi{color:var(--acid);border-color:rgba(200,255,61,.35);}
+  .a-gest .row{display:flex;border-top:1px solid var(--hair-soft);padding-top:11px;gap:12px;}
+  .a-gest .g{flex:1;min-width:0;}
+  .a-gest .g b{display:block;font:600 8px/1 var(--mono);letter-spacing:.14em;color:var(--t3);}
+  .a-gest .g span{display:block;font-size:9px;color:var(--t2);margin-top:5px;letter-spacing:.02em;}
+
+  /* ============================================================
+     READER
+     ============================================================ */
+  .a-doc{flex:1 1 auto;overflow:hidden;padding:0 22px;position:relative;display:flex;flex-direction:column;}
+  .a-pgnum{position:absolute;right:14px;top:-16px;font-size:104px;font-weight:700;letter-spacing:-.07em;
+    line-height:1;color:rgba(245,245,247,.045);pointer-events:none;}
+  .a-doc .kicker{font:600 8.5px/1 var(--mono);letter-spacing:.26em;color:var(--acid-dim);padding-top:10px;}
+  .a-doc h1{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-top:14px;
+    position:relative;max-width:78%;}
+  .a-doc .ulead{border-bottom:2px solid var(--acid);}
+  .a-doc .rule{height:1px;background:var(--hair);margin:16px 0 14px;}
+  .a-doc p{font-family:var(--serif);font-size:11.5px;line-height:1.95;color:rgba(245,245,247,.72);
+    text-align:justify;margin-bottom:11px;}
+  .a-doc p .dc{float:left;font-size:31px;line-height:.86;font-weight:700;color:var(--acid);
+    margin:3px 6px 0 0;font-family:var(--sans);letter-spacing:-.04em;}
+  .a-doc .h2{font-family:var(--sans);font-size:11px;font-weight:700;color:rgba(245,245,247,.86);
+    letter-spacing:.01em;margin:4px 0 8px;}
+  .fadebot{position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(to top,var(--canvas),rgba(8,8,11,0));pointer-events:none;}
+
+  .a-rfoot{flex:0 0 auto;padding:0 22px 12px;}
+  .a-rfoot .pbar2{height:1.5px;background:rgba(245,245,247,.12);margin-bottom:12px;}
+  .a-rfoot .pbar2 i{display:block;height:100%;width:46%;background:var(--acid);}
+  .a-rfoot .nav{display:flex;align-items:center;justify-content:space-between;}
+  .a-rfoot .nav .b{display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--t2);letter-spacing:.06em;}
+  .a-rfoot .nav .b.off{color:var(--t3);opacity:.5;}
+  .a-rfoot .nav .pg{font:600 10px/1 var(--mono);letter-spacing:.12em;color:var(--t1);}
+  .a-rfoot .nav .pg u{text-decoration:none;color:var(--t3);}
+  .a-rfoot .src{padding-top:10px;font:500 7.5px/1 var(--mono);letter-spacing:.14em;color:rgba(245,245,247,.22);}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= HEADER ================= -->
+  <div class="top">
+    <div class="top-left">
+      <div class="badge">UI</div>
+      <div>
+        <div style="display:flex;align-items:baseline;gap:14px;">
+          <div class="scheme-name">Resume</div>
+          <div class="scheme-cn">界面设计 · 三屏</div>
+        </div>
+        <div class="swatches">
+          <div class="sw"><i style="background:#08080B"></i><span>08080B</span></div>
+          <div class="sw"><i style="background:#121218"></i><span>121218</span></div>
+          <div class="sw"><i style="background:#1B1B24"></i><span>1B1B24</span></div>
+          <div class="sw"><i style="background:#C8FF3D"></i><span>C8FF3D</span></div>
+          <div class="sw"><i style="background:#9B5CFF"></i><span>9B5CFF</span></div>
+          <div class="sw"><i style="background:#3DE0FF"></i><span>3DE0FF</span></div>
+          <div class="sw"><i style="background:#F5F5F7"></i><span>F5F5F7</span></div>
+          <div class="sw-note">青柠主导 · 紫青仅做针尖点缀</div>
+        </div>
+      </div>
+    </div>
+    <div class="tagline">近黑画布上只有一种强调色：<b>青柠</b>。<br>它只代表"当前"——当前项、正在播放、读到第几页。</div>
+  </div>
+
+  <!-- ================= STAGE ================= -->
+  <div class="stage">
+
+    <!-- ========== PHONE 1 · HOME ========== -->
+    <div class="cell">
+      <div class="cell-label"><b>01 · HOME</b><span>接着听 / 混合列表</span></div>
+      <div class="phone">
+
+        <div class="status">
+          <div class="t">9:41</div>
+          <div class="ic">
+            <svg width="13" height="9" viewBox="0 0 13 9" fill="none"><rect x="0" y="5.5" width="2" height="3.5" rx=".6" fill="#F5F5F7"/><rect x="3.5" y="4" width="2" height="5" rx=".6" fill="#F5F5F7"/><rect x="7" y="2" width="2" height="7" rx=".6" fill="#F5F5F7"/><rect x="10.5" y="0" width="2" height="9" rx=".6" fill="#F5F5F7" opacity=".34"/></svg>
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M7 8.6a1.1 1.1 0 100 .01M7 5.6c1 0 1.9.4 2.6 1.1M7 2.6c1.8 0 3.4.7 4.6 1.9M7 .6c2.5 0 4.9 1 6.6 2.7" stroke="#F5F5F7" stroke-width="1.1" stroke-linecap="round" opacity=".8"/></svg>
+            <svg width="17" height="9" viewBox="0 0 17 9" fill="none"><rect x=".5" y=".5" width="13" height="8" rx="2" stroke="#F5F5F7" stroke-opacity=".45"/><rect x="2" y="2" width="8.5" height="5" rx="1.2" fill="#F5F5F7"/><path d="M15.2 3v3a1.7 1.7 0 000-3z" fill="#F5F5F7" opacity=".45"/></svg>
+          </div>
+        </div>
+
+        <div class="a-head">
+          <div class="a-eyebrow">
+            <div class="l">本地文件夹 / 8 项</div>
+            <div class="ibtn"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="2.6" r="1.15" fill="#F5F5F7" fill-opacity=".55"/><circle cx="7" cy="7" r="1.15" fill="#F5F5F7" fill-opacity=".55"/><circle cx="7" cy="11.4" r="1.15" fill="#F5F5F7" fill-opacity=".55"/></svg></div>
+          </div>
+          <div class="a-mast">接着<i>听</i></div>
+          <div class="a-sum">7 音频 · 1 视频 · 1 Word · 1 PDF</div>
+        </div>
+
+        <div class="resume">
+          <div class="cov">
+            <svg width="19" height="19" viewBox="0 0 20 20" fill="none"><rect x="3.2" y="2.4" width="13.6" height="15.2" rx="2" fill="#121218"/><rect x="6" y="6" width="8" height="1.5" rx=".75" fill="#C8FF3D"/><rect x="6" y="9.2" width="8" height="1.5" rx=".75" fill="#F5F5F7" fill-opacity=".55"/><rect x="6" y="12.4" width="5" height="1.5" rx=".75" fill="#F5F5F7" fill-opacity=".35"/></svg>
+          </div>
+          <div class="body">
+            <div class="rt"><b>继续阅读</b><em>· WORD</em></div>
+            <h3>00 产品设计原则.docx</h3>
+            <div class="bar"><i></i></div>
+            <div class="ft">
+              <div class="tm">第 1 页 / 共 2 页</div>
+              <div class="pb"><svg width="13" height="13" viewBox="0 0 20 20" fill="none"><rect x="3.4" y="2.6" width="13.2" height="15" rx="2" fill="#08080B"/><rect x="6" y="6.2" width="8" height="1.4" rx=".7" fill="#C8FF3D"/><rect x="6" y="9.2" width="8" height="1.4" rx=".7" fill="#08080B" fill-opacity=".4"/><rect x="6" y="12.2" width="4.6" height="1.4" rx=".7" fill="#08080B" fill-opacity=".28"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="a-sect"><b>全部内容</b><span>序号 ▾</span></div>
+
+        <div class="a-list">
+          <div class="a-row">
+            <div class="th" style="background:rgba(255,197,61,.13)">
+              <svg width="19" height="19" viewBox="0 0 20 20" fill="none"><rect x="3.4" y="2.4" width="13.2" height="15.2" rx="2" fill="#FFC53D"/><rect x="6" y="6" width="8" height="1.5" rx=".75" fill="#121218" fill-opacity=".72"/><rect x="6" y="9.2" width="8" height="1.5" rx=".75" fill="#121218" fill-opacity=".45"/></svg>
+            </div>
+            <div class="bd">
+              <div class="nm">00 产品设计原则.docx</div>
+              <div class="mt"><span class="ty" style="color:#FFC53D;background:rgba(255,197,61,.12)">WORD</span><span class="st">DOCX · 共 2 页</span></div>
+            </div>
+          </div>
+
+          <div class="a-row">
+            <div class="th" style="background:rgba(155,92,255,.15)">
+              <svg width="19" height="19" viewBox="0 0 20 20" fill="none"><rect x="3.4" y="2.4" width="13.2" height="15.2" rx="2" fill="#9B5CFF"/><rect x="6" y="6" width="8" height="1.5" rx=".75" fill="#08080B" fill-opacity=".6"/><rect x="6" y="9.2" width="8" height="1.5" rx=".75" fill="#08080B" fill-opacity=".36"/></svg>
+            </div>
+            <div class="bd">
+              <div class="nm">00b 使用指南.pdf</div>
+              <div class="mt"><span class="ty" style="color:#9B5CFF;background:rgba(155,92,255,.13)">PDF</span><span class="st">PDF · 共 12 页</span></div>
+            </div>
+          </div>
+
+          <div class="a-row">
+            <div class="th" style="background:rgba(61,224,255,.12)">
+              <svg width="19" height="19" viewBox="0 0 20 20" fill="none"><path d="M7.6 5.2v9.6M7.6 5.2l7-1.4v8.4" stroke="#3DE0FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.1" cy="14.4" r="1.9" fill="#3DE0FF"/><circle cx="13.1" cy="12.6" r="1.9" fill="#3DE0FF"/></svg>
+            </div>
+            <div class="bd">
+              <div class="nm">1 引言.wav</div>
+              <div class="mt"><span class="ty" style="color:#3DFE9E;background:rgba(61,254,158,.11)">音频</span><span class="st">WAV · 689 KB</span></div>
+            </div>
+          </div>
+
+          <div class="a-row">
+            <div class="th" style="background:rgba(61,224,255,.12)">
+              <svg width="19" height="19" viewBox="0 0 20 20" fill="none"><path d="M7.6 5.2v9.6M7.6 5.2l7-1.4v8.4" stroke="#3DE0FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.1" cy="14.4" r="1.9" fill="#3DE0FF"/><circle cx="13.1" cy="12.6" r="1.9" fill="#3DE0FF"/></svg>
+            </div>
+            <div class="bd">
+              <div class="nm">01 - 第一章 出发.wav</div>
+              <div class="mt"><span class="ty" style="color:#3DFE9E;background:rgba(61,254,158,.11)">音频</span><span class="st">WAV · 0:06</span></div>
+            </div>
+            <div class="ring" style="background:conic-gradient(#C8FF3D 0 313deg,rgba(245,245,247,.12) 313deg 360deg);">
+              <div style="position:absolute;inset:3px;border-radius:50%;background:#121218;"></div>
+              <u style="position:relative">87</u>
+            </div>
+          </div>
+
+          <div class="a-row">
+            <div class="th" style="background:rgba(61,224,255,.12)">
+              <svg width="19" height="19" viewBox="0 0 20 20" fill="none"><path d="M7.6 5.2v9.6M7.6 5.2l7-1.4v8.4" stroke="#3DE0FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.1" cy="14.4" r="1.9" fill="#3DE0FF"/><circle cx="13.1" cy="12.6" r="1.9" fill="#3DE0FF"/></svg>
+            </div>
+            <div class="bd">
+              <div class="nm">02 - 第二章 路上.wav</div>
+              <div class="mt"><span class="ty" style="color:#3DFE9E;background:rgba(61,254,158,.11)">音频</span><span class="st">WAV · 0:07</span></div>
+            </div>
+            <div class="ring" style="background:conic-gradient(#C8FF3D 0 324deg,rgba(245,245,247,.12) 324deg 360deg);">
+              <div style="position:absolute;inset:3px;border-radius:50%;background:#121218;"></div>
+              <u style="position:relative">90</u>
+            </div>
+          </div>
+
+          <div class="a-row">
+            <div class="th" style="background:rgba(61,224,255,.12)">
+              <svg width="19" height="19" viewBox="0 0 20 20" fill="none"><path d="M7.6 5.2v9.6M7.6 5.2l7-1.4v8.4" stroke="#3DE0FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.1" cy="14.4" r="1.9" fill="#3DE0FF"/><circle cx="13.1" cy="12.6" r="1.9" fill="#3DE0FF"/></svg>
+            </div>
+            <div class="bd">
+              <div class="nm">03 - 第三章 抵达.wav</div>
+              <div class="mt"><span class="ty" style="color:#3DFE9E;background:rgba(61,254,158,.11)">音频</span><span class="st">WAV · 0:05</span></div>
+            </div>
+            <div class="ring" style="background:conic-gradient(#C8FF3D 0 310deg,rgba(245,245,247,.12) 310deg 360deg);">
+              <div style="position:absolute;inset:3px;border-radius:50%;background:#121218;"></div>
+              <u style="position:relative">86</u>
+            </div>
+          </div>
+        </div>
+
+        <div class="a-mini">
+          <div class="prog"></div>
+          <div class="in">
+            <div class="cov"></div>
+            <div class="tx"><b>05 城市夜景 4K.mp4</b><span>0:04 / 0:05</span></div>
+            <svg width="10" height="12" viewBox="0 0 9 11" style="opacity:.62"><rect x="0" y="0" width="3" height="11" rx=".6" fill="#F5F5F7"/><rect x="6" y="0" width="3" height="11" rx=".6" fill="#F5F5F7"/></svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== PHONE 2 · PLAYER ========== -->
+    <div class="cell">
+      <div class="cell-label"><b>02 · PLAYER</b><span>播放器 / 音频态</span></div>
+      <div class="phone">
+
+        <div class="status">
+          <div class="t">9:41</div>
+          <div class="ic">
+            <svg width="13" height="9" viewBox="0 0 13 9" fill="none"><rect x="0" y="5.5" width="2" height="3.5" rx=".6" fill="#F5F5F7"/><rect x="3.5" y="4" width="2" height="5" rx=".6" fill="#F5F5F7"/><rect x="7" y="2" width="2" height="7" rx=".6" fill="#F5F5F7"/><rect x="10.5" y="0" width="2" height="9" rx=".6" fill="#F5F5F7" opacity=".34"/></svg>
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M7 8.6a1.1 1.1 0 100 .01M7 5.6c1 0 1.9.4 2.6 1.1M7 2.6c1.8 0 3.4.7 4.6 1.9M7 .6c2.5 0 4.9 1 6.6 2.7" stroke="#F5F5F7" stroke-width="1.1" stroke-linecap="round" opacity=".8"/></svg>
+            <svg width="17" height="9" viewBox="0 0 17 9" fill="none"><rect x=".5" y=".5" width="13" height="8" rx="2" stroke="#F5F5F7" stroke-opacity=".45"/><rect x="2" y="2" width="8.5" height="5" rx="1.2" fill="#F5F5F7"/><path d="M15.2 3v3a1.7 1.7 0 000-3z" fill="#F5F5F7" opacity=".45"/></svg>
+          </div>
+        </div>
+
+        <div class="pbar">
+          <div class="ibtn"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M10.5 1.5L5 6l5.5 4.5" stroke="#F5F5F7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+          <div class="mid">正在播放</div>
+          <div class="ibtn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="2.6" r="1.1" fill="#F5F5F7" fill-opacity=".55"/><circle cx="7" cy="7" r="1.1" fill="#F5F5F7" fill-opacity=".55"/><circle cx="7" cy="11.4" r="1.1" fill="#F5F5F7" fill-opacity=".55"/></svg></div>
+        </div>
+
+        <div class="a-cover">
+          <div class="vt">CHAPTER 03</div>
+          <div class="num">03</div>
+          <div class="vb"><b>第二章 路上</b></div>
+        </div>
+
+        <div class="a-title">
+          <h2>02 - 第二章 路上</h2>
+          <p>3 / 8 · 0:07</p>
+        </div>
+
+        <div class="a-prog">
+          <div class="tr"><i></i></div>
+          <div class="tm"><b>0:01</b><span>-0:05</span></div>
+        </div>
+
+        <div class="a-ctl">
+          <div class="sm"><svg width="15" height="14" viewBox="0 0 17 14" fill="none"><path d="M2.6 2.6L9 7l-6.4 4.4V2.6z" fill="#F5F5F7" fill-opacity=".72"/><rect x="10.2" y="2.4" width="1.7" height="9.2" rx=".85" fill="#F5F5F7" fill-opacity=".72"/><path d="M15.4 2.6L12.2 7l3.2 4.4V2.6z" fill="#F5F5F7" fill-opacity=".22"/></svg></div>
+          <div class="play"><svg width="17" height="19" viewBox="0 0 17 19"><rect x="0" y="0" width="5.4" height="19" rx="1.1" fill="#08080B"/><rect x="11.6" y="0" width="5.4" height="19" rx="1.1" fill="#08080B"/></svg></div>
+          <div class="sm"><svg width="15" height="14" viewBox="0 0 17 14" fill="none"><path d="M14.4 2.6L8 7l6.4 4.4V2.6z" fill="#F5F5F7" fill-opacity=".72"/><rect x="5.1" y="2.4" width="1.7" height="9.2" rx=".85" fill="#F5F5F7" fill-opacity=".72"/><path d="M1.6 2.6L4.8 7l-3.2 4.4V2.6z" fill="#F5F5F7" fill-opacity=".22"/></svg></div>
+        </div>
+
+        <div class="a-gest">
+          <div class="a-chips">
+            <div class="a-chip hi">1.0×</div>
+            <div class="a-chip">列表循环</div>
+            <div class="a-chip">睡眠 · 关</div>
+            <div class="a-chip">音效 · 关</div>
+          </div>
+          <div class="row">
+            <div class="g"><b>左侧上下</b><span>亮度</span></div>
+            <div class="g"><b>右侧上下</b><span>音量</span></div>
+            <div class="g"><b>横向滑</b><span>快进快退</span></div>
+            <div class="g"><b>双击</b><span>暂停播放</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========== PHONE 3 · READER ========== -->
+    <div class="cell">
+      <div class="cell-label"><b>03 · READER</b><span>阅读器 / Word · PDF</span></div>
+      <div class="phone">
+
+        <div class="status">
+          <div class="t">9:41</div>
+          <div class="ic">
+            <svg width="13" height="9" viewBox="0 0 13 9" fill="none"><rect x="0" y="5.5" width="2" height="3.5" rx=".6" fill="#F5F5F7"/><rect x="3.5" y="4" width="2" height="5" rx=".6" fill="#F5F5F7"/><rect x="7" y="2" width="2" height="7" rx=".6" fill="#F5F5F7"/><rect x="10.5" y="0" width="2" height="9" rx=".6" fill="#F5F5F7" opacity=".34"/></svg>
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M7 8.6a1.1 1.1 0 100 .01M7 5.6c1 0 1.9.4 2.6 1.1M7 2.6c1.8 0 3.4.7 4.6 1.9M7 .6c2.5 0 4.9 1 6.6 2.7" stroke="#F5F5F7" stroke-width="1.1" stroke-linecap="round" opacity=".8"/></svg>
+            <svg width="17" height="9" viewBox="0 0 17 9" fill="none"><rect x=".5" y=".5" width="13" height="8" rx="2" stroke="#F5F5F7" stroke-opacity=".45"/><rect x="2" y="2" width="8.5" height="5" rx="1.2" fill="#F5F5F7"/><path d="M15.2 3v3a1.7 1.7 0 000-3z" fill="#F5F5F7" opacity=".45"/></svg>
+          </div>
+        </div>
+
+        <div class="pbar">
+          <div class="ibtn"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M10.5 1.5L5 6l5.5 4.5" stroke="#F5F5F7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+          <div class="f">00 产品设计原则.docx</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 6h2.6L9 2.4v11.2L4.6 10H2z" stroke="#F5F5F7" stroke-opacity=".7" stroke-width="1.2" stroke-linejoin="round"/><path d="M11.6 5.4a3.6 3.6 0 010 5.2" stroke="#F5F5F7" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <div class="ibtn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="2.6" r="1.1" fill="#F5F5F7" fill-opacity=".55"/><circle cx="7" cy="7" r="1.1" fill="#F5F5F7" fill-opacity=".55"/><circle cx="7" cy="11.4" r="1.1" fill="#F5F5F7" fill-opacity=".55"/></svg></div>
+          </div>
+        </div>
+
+        <div class="a-doc">
+          <div class="a-pgnum">1</div>
+          <div class="kicker">CHAPTER 01</div>
+          <h1><span class="ulead">产品</span>设计原则</h1>
+          <div class="rule"></div>
+          <p><span class="dc">好</span>的工具应该像一间安静的屋子：走进去的人不需要先学会怎么走，因为一切都摆在它该在的位置上。Resume 的第一条原则是「不解释」，任何需要用户读说明书才能发现的交互，都说明设计没有做完。</p>
+          <p>清单要短。一屏能说完的事不要分成三屏，一个按钮能完成的事不要藏进二级菜单。我们宁可少一个功能，也不愿意让用户在下班的地铁上还要回想「上次那个开关在哪」。</p>
+          <div class="h2">01 关于排版</div>
+          <p>我们选择衬线字体来承载正文。衬线字在长文阅读中的节奏更接近纸书，而纸书是绝大多数人唯一精通且从不觉得困难的阅读界面。行距是一篇文章的呼吸，正文 1.9 倍左右的行高，是我们在 12.8 寸平板和 6 寸手机上都验证过的一个折中点。</p>
+          <p>首字下沉是一个很小但很有效的信号：它在告诉读者「这里是正文的开始」，同时把视觉重心往下压，让眼睛自然而然地顺着段落往下走。</p>
+          <div class="fadebot"></div>
+        </div>
+
+        <div class="a-rfoot">
+          <div class="pbar2"><i></i></div>
+          <div class="nav">
+            <div class="b off"><svg width="11" height="9" viewBox="0 0 16 12"><path d="M10.5 1.5L5 6l5.5 4.5" stroke="#F5F5F7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>上一页</div>
+            <div class="pg">1 <u>/ 2 页</u></div>
+            <div class="b">下一页<svg width="11" height="9" viewBox="0 0 16 12"><path d="M5.5 1.5L11 6l-5.5 4.5" stroke="#F5F5F7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+          </div>
+          <div class="src">00 产品设计原则.docx · 第 1 页</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

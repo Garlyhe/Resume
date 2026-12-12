@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Resume" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">#0B0B0F</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <!-- windowLightNavigationBar 是 API 27 才有的属性；minSdk 是 26，
+             用 tools:targetApi 标一下，26 上系统会直接忽略这个未知属性，不会崩。 -->
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
+
+    <style name="Splash.Resume" parent="Theme.Resume">
+        <item name="android:windowBackground">@drawable/splash_bg</item>
+    </style>
+</resources>

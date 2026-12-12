@@ -1,0 +1,46 @@
+# ---- 本地工具链（15 GB，绝不入库）----
+/tools/
+/.avd/
+
+# ---- 构建产物 ----
+/build/
+/app/build/
+.gradle/
+/.kotlin/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+
+# ---- 签名密钥（密码明文在 build.gradle.kts 里，绝不入库）----
+/keystore/
+*.jks
+*.keystore
+
+# ---- 会话/临时产物 ----
+/.dsh/
+/.tmp/
+/.shot/
+/.shots/
+*.log
+*.hprof
+
+# ---- 参考音频（版权与体积原因）----
+*.mp3
+*.m4a
+*.flac
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 本地素材与样本（不入库）----
+/local/
+/tts_demo/
+nohup.out
+*.wav
